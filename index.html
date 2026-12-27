@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VAIBHAV HOUSE – INTERACTIVE 3D HOME TOUR</title>
+  <script type="module" crossorigin src="./assets/index-DM9CVXzd.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D2ZF3tfb.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">G+2 • 16×16 FT</span>
+        <h1>VAIBHAV HOUSE – INTERACTIVE 3D HOME TOUR</h1>
+      </div>
+      <nav class="nav-tabs" id="navTabs">
+        <button data-section="explore" class="active">Explore 3D House</button>
+        <button data-section="floorplans">Floor Plans</button>
+        <button data-section="about">About House</button>
+        <button data-section="controls">Controls Guide</button>
+      </nav>
+      <div class="top-actions">
+        <button id="btnFullscreen" title="Toggle Fullscreen">⛶ Fullscreen</button>
+      </div>
+    </header>
+
+    <!-- Main 3D Viewport -->
+    <main class="viewport-wrap">
+      <div id="canvasContainer"></div>
+
+      <!-- Loading Overlay -->
+      <div id="loadingOverlay" class="overlay">
+        <div class="loader-card">
+          <h2>Loading Vaibhav 3D House Model…</h2>
+          <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+          <p id="loadingText">Initializing Three.js & GLB loader…</p>
+        </div>
+      </div>
+
+      <!-- WebGL Fallback -->
+      <div id="webglFallback" class="overlay hidden">
+        <div class="loader-card">
+          <h2>WebGL Not Available</h2>
+          <p>Your browser or GPU driver does not support WebGL. Please enable hardware acceleration or view the 2D Floor Plans tab.</p>
+        </div>
+      </div>
+
+      <!-- Crosshair for First-Person Mode -->
+      <div id="crosshair" class="crosshair hidden">+</div>
+      <div id="doorPrompt" class="door-prompt hidden">Click or press [E] to Open / Close</div>
+
+      <!-- Left Control Dock -->
+      <aside class="control-dock">
+        <div class="panel">
+          <h3>Navigation Mode</h3>
+          <div class="btn-grid">
+            <button id="btnOrbit" class="active">Orbit 360°</button>
+            <button id="btnWalk">Walk (1st Person)</button>
+            <button id="btnTour">Guided Tour</button>
+            <button id="btnReset">Reset Camera</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Floor & View</h3>
+          <div class="btn-grid">
+            <button data-floor="full" class="floor-btn active">Complete House</button>
+            <button data-floor="gf" class="floor-btn">Ground Floor</button>
+            <button data-floor="1f" class="floor-btn">First Floor</button>
+            <button data-floor="2f" class="floor-btn">Second Floor</button>
+            <button data-floor="roof" class="floor-btn">Rooftop Garden</button>
+            <button data-floor="exploded" class="floor-btn">Exploded View</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Quick Exterior & Interior</h3>
+          <div class="btn-grid">
+            <button data-preset="front">Front View</button>
+            <button data-preset="corner">Corner (2 Roads)</button>
+            <button data-preset="side">Side Elevation</button>
+            <button data-preset="verandah">Gate & Verandah</button>
+            <button data-preset="mandir">Mandir & Living</button>
+            <button data-preset="rooftop">Rooftop Garden</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Lighting & Doors</h3>
+          <div class="btn-grid">
+            <button data-time="day">Daylight</button>
+            <button data-time="golden" class="active">Golden Hour</button>
+            <button data-time="night">Night</button>
+            <button id="btnLights">Lights: ON</button>
+            <button id="btnDoorsAll">Open All Doors</button>
+            <button id="btnQuality">Graphics: High</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Bottom-Right HUD -->
+      <div class="hud-status">
+        <div><strong>Floor:</strong> <span id="hudFloor">Exterior</span></div>
+        <div><strong>Zone:</strong> <span id="hudRoom">Front Road & Gate</span></div>
+        <div class="hud-hint">Click <b>Walk (1st Person)</b> then click viewport: <b>WASD / Arrows</b> move • <b>Mouse</b> look • <b>E / Click</b> door • <b>ESC</b> exit</div>
+      </div>
+
+      <!-- Modal Sections (Floor Plans / About / Controls) -->
+      <section id="modalSection" class="modal-section hidden">
+        <div class="modal-card">
+          <button id="btnCloseModal" class="close-modal">✕ Close</button>
+          <div id="modalBody"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
